@@ -1,0 +1,42 @@
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import "../globals.css";
+import React from 'react';
+import Preloader from '@/components/Preloader';
+
+export const metadata = {
+  title: 'Massimo - Luxury Chauffeur Service',
+  description: 'Premium chauffeur service with elegant transport.',
+};
+
+export default async function LocaleLayout({
+  children,
+  params
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  // Ensure that the incoming `locale` is valid
+  if (!routing.locales.includes(locale as any)) {
+    notFound();
+  }
+
+  // Providing all messages to the client
+  // side is the easiest way to get started
+  const messages = await getMessages();
+
+  return (
+    <html lang={locale}>
+      <body className="bg-black text-white antialiased">
+        <NextIntlClientProvider messages={messages}>
+          <Preloader />
+          {children}
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

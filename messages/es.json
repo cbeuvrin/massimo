@@ -1,0 +1,23 @@
+{
+  "Hero": {
+    "subtitle": "Elegancia en cada trayecto",
+    "cta": "Reservar Ahora"
+  },
+  "Services": {
+    "title": "Nuestros Servicios",
+    "transfers": "Traslados Aeropuerto",
+    "hourly": "Servicio por horas",
+    "events": "Eventos Especiales"
+  },
+  "Philosophy": {
+    "title": "Nuestra Filosofía",
+    "description": "Massimo representa la cumbre del transporte de lujo. No solo te llevamos a tu destino, elevamos el viaje."
+  },
+  "Contact": {
+    "title": "Contáctanos",
+    "name": "Nombre",
+    "email": "Correo Electrónico",
+    "message": "Mensaje",
+    "send": "Enviar Mensaje"
+  }
+}
